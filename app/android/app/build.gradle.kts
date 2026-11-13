@@ -7,7 +7,7 @@ plugins {
 android {
     namespace = "com.bpsee.bpsee"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // ndkVersion = flutter.ndkVersion  // BPSEE: app sem build nativa (tflite_flutter usa .so precompilado)
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
