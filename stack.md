@@ -52,6 +52,7 @@ Definir e testar o ferramental do protótipo: lado mobile (Flutter + inferência
 - **Adotado `tflite_flutter` (LiteRT):** export direto do Ultralytics (`format=tflite`/`litert`), pronto para Android e iOS (sem bibliotecas manuais nesses alvos).
 - Pós-processamento NMS em Dart (implementado na Etapa 13/14).
 - **Fallback:** ONNX Runtime, se LiteRT apresentar problema no iOS.
+- **Export:** `format=tflite` (LiteRT) só roda em **Linux x86 ou macOS**. No Windows, exportar via WSL ou CI (Etapa 18, GitHub Actions ubuntu runner).
 
 ## 6. Licenciamento (atenção — marcado para Etapa 20)
 

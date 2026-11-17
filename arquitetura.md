@@ -15,13 +15,13 @@ O sistema é **100% client-side no protótipo**. Não há backend, servidor ou n
 │  ┌───────────────┐      ┌────────────────────────┐  │
 │  │  UI / UX      │      │  Camada de Análise CV  │  │
 │  │               │      │                        │  │
-│  │  • Seletor    │─────▶│  • Pré-processamento   │  │
+│  │  • Seletor    │─────▶│  • Pré-processamento   │ │
 │  │    Variedade  │      │  • Inferência on-device│  │
 │  │  • Seletor    │      │  • Pós-processamento   │  │
 │  │    Modo       │      │  • Gating por modo     │  │
 │  │  • Câmera     │      └──────────┬─────────────┘  │
-│  │  • Resultados │                 │                 │
-│  │  • Histórico  │◀────────────────┘                 │
+│  │  • Resultados │                 │                │
+│  │  • Histórico  │◀────────────────┘               │
 │  └───────────────┘                                  │
 │                                                     │
 │  ┌──────────────────┐   ┌────────────────────────┐  │

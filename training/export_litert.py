@@ -1,6 +1,7 @@
 """Exporta os modelos treinados para TFLite/LiteRT (on-device) e copia para o app.
 
-Quantizacao INT8 para reduzir tamanho/latencia (meta: <=50 MB e <=3 s).
+IMPORTANTE: o export para LiteRT/TFLite so funciona em Linux x86 ou macOS.
+No Windows, rode em WSL ou no CI (Etapa 18, GitHub Actions ubuntu runner).
 
 Uso:
     uv run python export_litert.py \
@@ -15,13 +16,19 @@ from pathlib import Path
 
 from ultralytics import YOLO
 
-APP_MODELS = Path("../app/assets/models")
+APP_MODELS = Path(__file__).parent / ".." / "app" / "assets" / "models"
 
 
-def export_one(weights: str) -> Path:
+def export_one(weights: str) -> Path | None:
     model = YOLO(weights)
-    out = model.export(format="tflite", int8=True)
-    return Path(out)
+    try:
+        out = model.export(format="tflite", int8=True)
+        return Path(out)
+    except Exception as e:  # noqa: BLE001
+        print(f"[!] Falha ao exportar {weights}: {e}")
+        print("    LiteRT/TFLite export so funciona em Linux x86 ou macOS.")
+        print("    No Windows, rode em WSL ou no CI (Etapa 18, GitHub Actions ubuntu).")
+        return None
 
 
 def main() -> None:
@@ -32,15 +39,17 @@ def main() -> None:
 
     APP_MODELS.mkdir(parents=True, exist_ok=True)
 
-    if args.arvore:
-        p = export_one(args.arvore)
-        shutil.copy(p, APP_MODELS / "modelo_arvore.tflite")
-        print(f"modelo_arvore -> {APP_MODELS / 'modelo_arvore.tflite'}")
-
-    if args.doenca:
-        p = export_one(args.doenca)
-        shutil.copy(p, APP_MODELS / "modelo_doenca.tflite")
-        print(f"modelo_doenca -> {APP_MODELS / 'modelo_doenca.tflite'}")
+    targets = [
+        (args.arvore, "modelo_arvore.tflite"),
+        (args.doenca, "modelo_doenca.tflite"),
+    ]
+    for weights, dest in targets:
+        if not weights:
+            continue
+        p = export_one(weights)
+        if p is not None and p.exists():
+            shutil.copy(p, APP_MODELS / dest)
+            print(f"modelo -> {APP_MODELS / dest}")
 
 
 if __name__ == "__main__":

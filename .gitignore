@@ -35,6 +35,7 @@ __pycache__/
 training/datasets/
 training/runs/
 training/weights/
+/runs/
 *.pt
 *.onnx
 
